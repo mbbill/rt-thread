@@ -117,8 +117,12 @@ rt_err_t rt_mp_init(struct rt_mempool *mp,
             (rt_uint8_t *)(block_ptr + (offset + 1) * (block_size + sizeof(rt_uint8_t *)));
     }
 
-    *(rt_uint8_t **)(block_ptr + (offset - 1) * (block_size + sizeof(rt_uint8_t *))) =
-        RT_NULL;
+    /* set the last block's next pointer to NULL */
+    if (mp->block_total_count > 0)
+    {
+        *(rt_uint8_t **)(block_ptr + (offset - 1) * (block_size + sizeof(rt_uint8_t *))) =
+            RT_NULL;
+    }
 
     mp->block_list = block_ptr;
 
@@ -231,8 +235,12 @@ rt_mp_t rt_mp_create(const char *name,
             = block_ptr + (offset + 1) * (block_size + sizeof(rt_uint8_t *));
     }
 
-    *(rt_uint8_t **)(block_ptr + (offset - 1) * (block_size + sizeof(rt_uint8_t *)))
-        = RT_NULL;
+    /* set the last block's next pointer to NULL */
+    if (mp->block_total_count > 0)
+    {
+        *(rt_uint8_t **)(block_ptr + (offset - 1) * (block_size + sizeof(rt_uint8_t *)))
+            = RT_NULL;
+    }
 
     mp->block_list = block_ptr;
 
